@@ -1,6 +1,7 @@
 # _config.yml
 title: Nmp3108
-description: "Nmp3108: malware development writeups, courses and reports."
+description: "Nmp3108: writeups, courses and reports."
+role: "telecommunications engineering, RF and embedded AI"  # dòng giới thiệu ở trang chủ, footer và About; để trống thì tự ẩn
 url: "https://nmq2006.github.io"
 baseurl: ""
 timezone: "Asia/Ho_Chi_Minh"
@@ -50,6 +51,21 @@ defaults:
       type: "blogs"
     values:
       layout: "blog"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "reports"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "cheatsheet"
+    values:
+      layout: "post"
 
 exclude:
   - studio

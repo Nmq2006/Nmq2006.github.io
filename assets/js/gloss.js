@@ -88,7 +88,7 @@
     replaceIn(n, INLINE, function (m) {
       var label = m[1].trim(), desc = m[2] && m[2].trim();
       var d = desc ? { term: label, desc: desc } : lookup(label);
-      if (!d) { console.warn('[gloss] không tìm thấy thuật ngữ:', label); return { el: document.createTextNode(label), len: m[0].length }; }
+      if (!d) { console.warn('[gloss] term not found:', label); return { el: document.createTextNode(label), len: m[0].length }; }
       return { el: makeTerm(label, d), len: m[0].length };
     });
   });
@@ -165,7 +165,7 @@
       (full ? '<span class="gt-full">' + escHtml(full) + '</span>' : '') + '</div>';
     if (desc) h += '<p class="gt-desc">' + fmt(desc) + '</p>';
     if (link && /^(https?:\/\/|\/)/i.test(link)) {
-      h += '<a class="gt-link" href="' + escHtml(link) + '" target="_blank" rel="noopener">đọc thêm ↗</a>';
+      h += '<a class="gt-link" href="' + escHtml(link) + '" target="_blank" rel="noopener">read more</a>';
     }
     tip.innerHTML = h;
   }

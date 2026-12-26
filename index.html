@@ -1,29 +1,29 @@
 ---
 layout: default
-title: Nmp3108
-description: "Malware development: writeups, courses, reports và ghi chép."
+title: Nguyen Minh Quan
+description: "Telecommunications engineering, RF and embedded AI: projects, reports and notes."
 ---
-{%- assign all = site.writeups | concat: site.courses | concat: site.projects | concat: site.cheatsheet | concat: site.reports | concat: site.blogs | sort: 'date' | reverse -%}
-{%- capture kinds -%}all:{{ all.size }},writeup:{{ site.writeups.size }},course:{{ site.courses.size }},project:{{ site.projects.size }},cheatsheet:{{ site.cheatsheet.size }},report:{{ site.reports.size }},blog:{{ site.blogs.size }}{%- endcapture -%}
-
-<section class="wrap hero">
-  <pre class="ascii-art" aria-label="NMP3108">███╗   ██╗███╗   ███╗██████╗ ██████╗  ██╗ ██████╗  █████╗
-████╗  ██║████╗ ████║██╔══██╗╚════██╗███║██╔═████╗██╔══██╗
-██╔██╗ ██║██╔████╔██║██████╔╝ █████╔╝╚██║██║██╔██║╚█████╔╝
-██║╚██╗██║██║╚██╔╝██║██╔═══╝  ╚═══██╗ ██║████╔╝██║██╔══██╗
-██║ ╚████║██║ ╚═╝ ██║██║     ██████╔╝ ██║╚██████╔╝╚█████╔╝
-╚═╝  ╚═══╝╚═╝     ╚═╝╚═╝     ╚═════╝  ╚═╝ ╚═════╝  ╚════╝</pre>
-  <p class="hero-role">// malware development</p>
-  <p class="hero-typed"><span class="ps">Nmp3108@blog:~$</span> <span id="typed" data-lines="If it runs, it can be reversed.|Malware is just misunderstood software…|Dissecting bits. Constructing exploits.|Breaking things to understand how they work.|Access granted. Proceed with caution.">If it runs, it can be reversed.</span><span class="cursor" aria-hidden="true"></span></p>
-</section>
-
-<section class="wrap" aria-label="Danh sách bài viết">
-  {% include filterbar.html kinds=kinds %}
-  <ol class="rows" id="rows">
-    {%- for p in all -%}
-      {%- assign idx = all.size | minus: forloop.index0 -%}
-      {% include post-row.html p=p idx=idx %}
-    {%- endfor -%}
+{%- assign posts = site.writeups | concat: site.courses | concat: site.cheatsheet | concat: site.reports | concat: site.blogs | sort: 'date' | reverse -%}
+<div class="home">
+  <header>
+    <h1 aria-label="Nguyen Minh Quan"><span data-x>Nguyen</span><span data-x>Minh Quan</span></h1>
+    {% if site.role and site.role != "" %}<p>{{ site.role }}</p>{% endif %}
+  </header>
+  <div class="beam"><canvas id="beam" role="img" aria-label="Radiation pattern of an eight-element antenna array, steered by the pointer"></canvas></div>
+  <div class="two">
+    {% include nav.html %}
+    <section aria-label="Projects">
+      {%- for p in site.projects %}
+      <a data-x href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {%- endfor %}
+    </section>
+  </div>
+</div>
+{% if posts.size > 0 %}
+<section class="wrap latest">
+  <h2>Latest</h2>
+  <ol class="rows">
+    {%- for p in posts limit:10 -%}{% include post-row.html p=p show_kind=true %}{%- endfor -%}
   </ol>
-  <p class="rows-empty" id="rows-empty" hidden>grep: không có kết quả. <button type="button" class="linklike" data-clear>[esc] xoá lọc</button></p>
 </section>
+{% endif %}

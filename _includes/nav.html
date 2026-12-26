@@ -1,0 +1,7 @@
+{%- assign path = page.url | split: '/' -%}
+{%- assign secs = 'writeups,courses,projects,cheatsheet,reports,blogs,about' | split: ',' -%}
+<nav class="nav" aria-label="Sections">
+{%- for s in secs %}
+  <a data-x href="{{ '/' | append: s | append: '/' | relative_url }}"{% if path[1] == s %} aria-current="page"{% endif %}>{{ s }}</a>
+{%- endfor %}
+</nav>
