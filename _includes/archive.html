@@ -1,0 +1,39 @@
+{%- comment -%}
+  Trang mục. Tham số: col (tên collection), title, lead, group (field để nhóm, tuỳ chọn)
+{%- endcomment -%}
+{%- assign docs = site[include.col] | sort: 'date' | reverse -%}
+<section class="wrap page-head">
+  <div class="page-path">~/home/Nmp3108/{{ include.col }} <span>[DIR]</span></div>
+  <h1>{{ include.title }}</h1>
+  {%- if include.lead -%}<p>{{ include.lead }}</p>{%- endif -%}
+</section>
+
+<section class="wrap">
+  {%- if docs.size == 0 -%}
+    <p class="empty">$ ls {{ include.col }}/<br>total 0<br>chưa có bài nào.</p>
+  {%- else -%}
+    {% include filterbar.html %}
+    {%- if include.group and include.group != '' -%}
+      {%- assign groups = docs | group_by: include.group | sort: 'name' -%}
+      {%- for g in groups -%}
+        {%- assign items = g.items | sort: 'date' -%}
+        <details class="group">
+          <summary class="group-head">
+            <span class="group-arrow">▸</span>
+            {{ g.name | default: 'khác' }}
+            <span class="group-count">{{ items.size }} bài</span>
+          </summary>
+          <ol class="rows">
+            {%- for p in items -%}{% include post-row.html p=p hide_kind=true idx=forloop.index %}{%- endfor -%}
+          </ol>
+        </details>
+      {%- endfor -%}
+      <div class="end-gap"></div>
+    {%- else -%}
+      <ol class="rows">
+        {%- for p in docs -%}{%- assign idx = docs.size | minus: forloop.index0 -%}{% include post-row.html p=p hide_kind=true idx=idx %}{%- endfor -%}
+      </ol>
+    {%- endif -%}
+    <p class="rows-empty" id="rows-empty" hidden>grep: không có kết quả. <button type="button" class="linklike" data-clear>[esc] xoá lọc</button></p>
+  {%- endif -%}
+</section>

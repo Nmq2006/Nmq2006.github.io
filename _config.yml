@@ -1,0 +1,61 @@
+# _config.yml
+title: Nmp3108
+description: "Nmp3108: malware development writeups, courses and reports."
+url: "https://nmq2006.github.io"
+baseurl: ""
+timezone: "Asia/Ho_Chi_Minh"
+future: true
+
+# Định nghĩa 3 kho dữ liệu riêng biệt
+collections:
+  writeups:
+    output: true
+    permalink: /writeups/:path/
+  courses:
+    output: true
+    permalink: /courses/:path/
+  projects:
+    output: true
+    permalink: /projects/:path/
+  cheatsheet:
+    output: true
+    permalink: /cheatsheet/:path/
+  reports:
+    output: true
+    permalink: /reports/:path/
+  blogs:
+    output: true
+    permalink: /blogs/:path/
+# --- Dán đoạn này vào cuối file _config.yml ---
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+markdown: kramdown
+highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+      type: "writeups"
+    values:
+      layout: "writeup"
+  - scope:
+      path: ""
+      type: "courses"
+    values:
+      layout: "course"
+  - scope:
+      path: ""
+      type: "blogs"
+    values:
+      layout: "blog"
+
+exclude:
+  - studio
+  - studio/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+
+

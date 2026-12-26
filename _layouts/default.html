@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#121412">
+<script>
+  /* Theme sáng/tối: chạy trước khi vẽ để không bị nháy. Ưu tiên lựa chọn đã lưu, nếu chưa có thì theo hệ điều hành. */
+  (function () {
+    var KEY = 'kv-theme', root = document.documentElement;
+    var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
+    function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function apply(t) {
+      root.setAttribute('data-theme', t);
+      root.classList.toggle('light', t === 'light'); /* widget nhúng (vd .pe-lab) dùng html.light */
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#f7f8f5' : '#121412');
+    }
+    apply(saved() || (mq && mq.matches ? 'light' : 'dark'));
+    if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (!saved()) apply(e.matches ? 'light' : 'dark'); });
+    window.kvTheme = {
+      get: function () { return root.getAttribute('data-theme'); },
+      set: function (t) {
+        root.classList.add('theme-anim');
+        apply(t);
+        try { localStorage.setItem(KEY, t); } catch (e) {}
+        clearTimeout(window.__kvThemeT);
+        window.__kvThemeT = setTimeout(function () { root.classList.remove('theme-anim'); }, 320);
+        return t;
+      },
+      toggle: function () { return this.set(this.get() === 'light' ? 'dark' : 'light'); }
+    };
+  })();
+</script>
+{% seo %}
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v=3" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css?v=27' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/web-term.css?v=5' | relative_url }}">
+</head>
+<body data-page="{% if page.layout == 'post' or page.collection %}post{% elsif page.url == '/' %}home{% else %}page{% endif %}">
+
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+<header class="site-head">
+  <div class="wrap site-head-in">
+    <a href="{{ '/' | relative_url }}" class="brand" aria-label="Trang chủ"><span class="b-user">Nmp3108</span><span class="b-at">@</span><span class="b-host">blog</span><span class="b-sym">:~$</span></a>
+    {% assign path = page.url | split: '/' %}
+    {% assign sec = path[1] %}
+    <nav class="site-nav" aria-label="Chính">
+      {%- assign secs = 'writeups,courses,projects,cheatsheet,reports,blogs,about' | split: ',' -%}
+      {%- for s in secs -%}
+      <a href="{{ '/' | append: s | append: '/' | relative_url }}" {% if sec == s %}aria-current="page"{% endif %}><span class="slash">~/</span>{{ s }}</a>
+      {%- endfor -%}
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối (b)" onclick="kvTheme.toggle()">
+        <svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg>
+      </button>
+      <button class="key-hint" type="button" data-help aria-label="Phím tắt"><kbd>?</kbd></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content }}
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <span class="foot-id"><b class="foot-brand">Nmp3108</b><span>malware development</span><span class="mute">52Hz</span></span>
+    <span class="foot-links">
+      <a href="https://github.com/Nmq2006" rel="noopener">github</a>
+      <a href="{{ '/sitemap.xml' | relative_url }}">sitemap</a>
+      <button type="button" class="linklike" data-term>:terminal</button>
+    </span>
+  </div>
+</footer>
+
+<!-- Statusline kiểu vim/less: chế độ, đường dẫn, mục hiện tại, offset -->
+<div class="statusline" id="statusline" aria-hidden="true">
+  <span class="sl-mode" id="sl-mode">NORMAL</span>
+  <span class="sl-path">~{{ page.url | default: '/' | replace: '.html', '' | url_decode | downcase | replace: ' ', '_' }}</span>
+  <span class="sl-sec" id="sl-sec"></span>
+  <span class="sl-msg" id="sl-msg"></span>
+  <span class="sl-right"><span id="sl-off">0x0000</span><span id="sl-pct">top</span></span>
+</div>
+
+<!-- Bảng phím tắt -->
+<div class="help" id="help" hidden>
+  <div class="help-box" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="help-head"><span id="help-title">KEYS(1)</span><span class="mute">Nmp3108 manual</span><button type="button" class="linklike" data-help-close>[q] đóng</button></div>
+    <div class="help-cols">
+      <dl>
+        <dt>j / k</dt><dd>xuống / lên</dd>
+        <dt>enter</dt><dd>mở bài đang chọn</dd>
+        <dt>/</dt><dd>grep: lọc theo tên, tag</dd>
+        <dt>1-7</dt><dd>lọc theo mục</dd>
+        <dt>esc</dt><dd>xoá lọc / đóng</dd>
+      </dl>
+      <dl>
+        <dt>] / [</dt><dd>mục kế / mục trước</dd>
+        <dt>g g / G</dt><dd>đầu / cuối trang</dd>
+        <dt>d / u</dt><dd>nửa trang xuống / lên</dd>
+        <dt>t</dt><dd>bật/tắt mục lục</dd>
+        <dt>b</dt><dd>đổi giao diện sáng / tối</dd>
+        <dt>click ảnh</dt><dd>phóng to (f: cỡ thật, esc: đóng)</dd>
+        <dt>y</dt><dd>copy link đoạn đang đọc</dd>
+        <dt>h</dt><dd>quay về danh sách</dd>
+        <dt>:</dt><dd>mở terminal</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- Web terminal (mở bằng phím ":" hoặc link ở footer) -->
+<button id="web-term-toggle" class="web-term-toggle" hidden aria-hidden="true" tabindex="-1"></button>
+<div id="web-term-window" class="web-term-window" style="display: none;">
+  <div class="web-term-header">
+    <div class="web-term-title">Nmp3108@blog: ~</div>
+    <button id="web-term-close" aria-label="Đóng terminal">✕</button>
+  </div>
+  <div class="web-term-body" id="web-term-body">
+    <div class="web-term-output" id="web-term-output"></div>
+    <div class="web-term-input-line">
+       <span class="web-term-prompt" id="web-term-prompt-txt">Nmp3108@blog:~$</span>
+       <input type="text" id="web-term-input" autocomplete="off" spellcheck="false" aria-label="Lệnh terminal">
+    </div>
+  </div>
+</div>
+
+<script>
+  window.FS_DATA = {
+    'home': {
+      'Nmp3108': {
+        'writeups': {
+          {% for post in site.writeups limit:20 %}
+          {% assign fname = post.title | slugify | default: 'post' | append: '.txt' %}
+          {% capture fcontent %}Title: {{ post.title }}
+Date: {{ post.date | date: '%Y-%m-%d' }}
+URL: {{ site.url }}{{ post.url }}
+
+{{ post.description | strip_html }}{% endcapture %}
+          {{ fname | jsonify }}: {{ fcontent | jsonify }},
+          {% endfor %}
+          "info.txt": "Use 'cat <filename>' to read. Type 'ls' to list posts."
+        },
+        'courses': {
+          {% for post in site.courses limit:30 %}
+          {% assign fname = post.title | slugify | default: 'course' | append: '.txt' %}
+          {% capture fcontent %}Title: {{ post.title }}
+Date: {{ post.date | date: '%Y-%m-%d' }}
+URL: {{ site.url }}{{ post.url }}
+
+{{ post.description | strip_html }}{% endcapture %}
+          {{ fname | jsonify }}: {{ fcontent | jsonify }},
+          {% endfor %}
+          "info.txt": "Use 'cat <filename>' to read."
+        },
+        'projects': {
+          {% for project in site.projects limit:10 %}
+          {% assign fname = project.title | slugify | default: 'project' | append: '.md' %}
+          {% capture fcontent %}Title: {{ project.title }}
+URL: {{ site.url }}{{ project.url }}
+
+{{ project.description | strip_html }}{% endcapture %}
+          {{ fname | jsonify }}: {{ fcontent | jsonify }},
+          {% endfor %}
+          "repo.txt": "Check out github.com/Nmq2006"
+        },
+        'blogs': {
+          {% for blog in site.blogs limit:20 %}
+          {% assign fname = blog.title | slugify | default: 'blog' | append: '.md' %}
+          {% capture fcontent %}Title: {{ blog.title }}
+Date: {{ blog.date | date: '%Y-%m-%d' }}
+URL: {{ site.url }}{{ blog.url }}
+
+{{ blog.description | strip_html }}{% endcapture %}
+          {{ fname | jsonify }}: {{ fcontent | jsonify }},
+          {% endfor %}
+          "info.txt": "Use 'cat <filename>' to read."
+        },
+        'focus.txt': 'Reverse Engineering, Malware Analysis, CTF',
+        'README.txt': 'Welcome to my blog terminal. Type "Nmp3108 --help" to see available commands.'
+      }
+    }
+  };
+</script>
+<script>
+  // Post-process Rouge syntax: split .n (generic name) into function calls (yellow) and ALL_CAPS macros (teal)
+  document.addEventListener('DOMContentLoaded', function () {
+    var spans = document.querySelectorAll('.highlight .n');
+    for (var i = 0; i < spans.length; i++) {
+      var s = spans[i];
+      var t = s.textContent;
+      var next = s.nextSibling;
+      // function call: next non-whitespace sibling text starts with (
+      if (next && next.textContent && next.textContent.trimStart().charAt(0) === '(') {
+        s.className = 'nf';
+      } else if (/^[A-Z][A-Z0-9_]{2,}$/.test(t)) {
+        // ALL_CAPS macro/constant
+        s.className = 'nb';
+      }
+    }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var blocks = document.querySelectorAll('pre code.language-mermaid');
+    if (!blocks.length) return;
+    var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: theme,
+      themeVariables: theme === 'dark' ? {
+        primaryColor: '#272c27', primaryTextColor: '#d3dbd5',
+        primaryBorderColor: '#3f4740', lineColor: '#7ed69a',
+        secondaryColor: '#202420', tertiaryColor: '#1a1e1a',
+        noteBkgColor: '#272c27', noteTextColor: '#d3dbd5',
+        fontFamily: "'IBM Plex Mono', monospace"
+      } : {}
+    });
+    blocks.forEach(function (code, i) {
+      var pre = code.parentNode;
+      var div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      pre.parentNode.replaceChild(div, pre);
+    });
+    mermaid.run();
+  });
+</script>
+<script src="{{ '/assets/js/web-term.js?v=6' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/keys.js?v=3' | relative_url }}" defer></script>
+</body>
+</html>
