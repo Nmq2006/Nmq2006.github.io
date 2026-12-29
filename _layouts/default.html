@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 {% seo %}
-<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v=6" type="image/svg+xml">
-<link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}?v=6" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}?v=6">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v=8" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}?v=8" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}?v=8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Onest:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=31">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=33">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {% if page.url != '/' %}
 <header class="head wrap">
-  <a class="name" href="{{ '/' | relative_url }}">Nguyen Minh Quan</a>
+  <a class="name" href="{{ '/' | relative_url }}">{% include logo.html %}Nguyen Minh Quan</a>
   {% include nav.html %}
 </header>
 {% endif %}
