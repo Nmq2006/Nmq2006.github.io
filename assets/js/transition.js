@@ -45,7 +45,7 @@
     var d = dot.getBoundingClientRect(), l = logo.getBoundingClientRect(), k = wifi.getBoundingClientRect().width / 800, u = l.width / 28;
     var x = d.left + d.width / 2, y = d.top + d.height / 2, lx = l.left + 14 * u, ly = l.top + 20.6 * u;  // dot, and its place in the logo
     var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)), end = 17.2 * u / (165 * k);
-    var rest = all(front, 'h1, .picks, .home > p'), soft = [page.querySelector('.nav'), page.querySelector('main'), page.querySelector('.foot')], who = page.querySelector('.name'), main = soft[1];
+    var rest = all(front, 'h1, .picks, .home > p'), soft = [page.querySelector('.nav'), page.querySelector('main'), page.querySelector('.foot')], who = page.querySelector('.name'), main = soft[1], ink = getComputedStyle(who).color;
     wifi.style.transformOrigin = '50% ' + 562 / 5.88 + '%';
 
     return function (p) {
@@ -74,7 +74,7 @@
       rest.forEach(function (n) { n.style.opacity = 1 - seg(p, .02, .2); });
       var e = seg(p, .76, .81), c = out(seg(p, .7, 1));
       wifi.style.opacity = 1 - e; logo.style.opacity = e; logo.style.transform = 'scale(' + (1 + .35 * blow(p - .76, .05) * (1 - seg(p, .9, 1))) + ')';
-      who.style.color = 'rgba(255,59,59,' + c + ')';
+      who.style.color = ink.replace('rgb(', 'rgba(').replace(')', ', ' + c + ')');
       soft.forEach(function (n) { if (n) n.style.opacity = c; });
       main.style.transform = p < 1 ? 'translateY(' + (1 - c) * 28 + 'px)' : 'none';
     };
