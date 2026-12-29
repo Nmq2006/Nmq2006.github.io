@@ -37,6 +37,29 @@ a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) { .arc * { transition: none !important; } }
 .latest { padding-bottom: 88px; } .latest h2 { font-size: 24px; margin-bottom: 20px; }
 
+/* small effects: underline runs in, rows answer the pointer, links give way when pressed, pages cross-fade */
+.nav a, .name, .picks a, .foot a, .meta a, .pn a { background: linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat; }
+.name { background-position: 40px 100%; }
+:is(.nav a, .name, .picks a, .foot a, .meta a, .pn a):hover { text-decoration: none; }
+@media (hover: hover) {
+  :is(.nav a, .picks a, .foot a, .meta a, .pn a):hover { background-size: 100% 2px; } .name:hover { background-size: calc(100% - 40px) 2px; }
+  .rows a:hover { border-color: var(--red); } .rows a:hover .row-title { transform: translateX(8px); }
+}
+:is(.nav a, .name, .picks a, .foot a, .meta a, .pn a):active, .rows a:active .row-title { transform: translateY(2px); opacity: .7; }
+.prose a:active, .toc a:active { opacity: .7; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav a, .name, .picks a, .foot a, .meta a, .pn a { transition: background-size .15s ease-out, transform .08s, opacity .08s; }
+  .rows a { transition: border-color .15s; } .row-title { transition: transform .15s ease-out, color .15s, opacity .08s; }
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .15s; }
+}
+
+/* page transition (transition.js) */
+.stage { position: fixed; inset: 0; z-index: 9; overflow: hidden; background: #000; }
+.stage > div { position: absolute; left: 0; right: 0; min-height: 100vh; display: flex; flex-direction: column; }
+.stage-home { pointer-events: none; } .stage .arc * { transition: none; }
+.stage-fx { position: absolute; inset: 0; width: 100%; height: 100%; } .stage-fx circle { fill: none; stroke: var(--red); }
+
 /* inner pages */
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding-block: 28px; }
 .head .nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
@@ -87,6 +110,13 @@ a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 @media (max-width: 560px) { .kv { grid-template-columns: 1fr; gap: 0; } .kv dd { margin-bottom: 14px; } }
 .pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-top: 80px; font-weight: 600; }
 .pn a { color: var(--red); max-width: 40ch; } .pn span { display: block; color: var(--dim); font-weight: 400; font-size: 14px; } .pn .next { margin-left: auto; text-align: right; }
+
+.prose figure { margin: 2.2em 0; } .prose figcaption { margin-top: 12px; color: var(--dim); font-size: 14px; line-height: 1.55; }
+.plot { display: block; width: 100%; max-width: 520px; } .plot text { fill: var(--dim); font-size: 14px; } .plot .key { fill: #fff; }
+.plot path { fill: none; } .plot .grid { stroke: #262626; } .plot .axis { stroke: #666; }
+.plot .line { stroke-width: 2; stroke-linejoin: round; } .plot .line.a { stroke: var(--red); stroke-width: 3; } .plot .line.b { stroke: #fff; } .plot .line.c { stroke: #8a8a8a; }
+.plot .line.d { stroke: #8a8a8a; stroke-dasharray: 7 5; } .plot .line.e { stroke: #8a8a8a; stroke-dasharray: 1.5 4; } .plot .lead { stroke: #666; } .plot .end.d, .plot .end.e { fill: #8a8a8a; }
+.plot .end.a { fill: var(--red); } .plot .end.b { fill: #fff; } .plot .end.c { fill: #8a8a8a; }
 
 /* code colours (Rouge) */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs { color: #8f8f8f; font-style: italic; }
