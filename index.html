@@ -5,19 +5,14 @@ description: "Telecommunications engineering, RF and embedded AI: projects, repo
 ---
 {%- assign posts = site.writeups | concat: site.courses | concat: site.cheatsheet | concat: site.reports | concat: site.blogs | sort: 'date' | reverse -%}
 <div class="home">
-  <header>
-    <h1 aria-label="Nguyen Minh Quan"><span data-x>Nguyen</span><span data-x>Minh Quan</span></h1>
-    {% if site.role and site.role != "" %}<p>{{ site.role }}</p>{% endif %}
-  </header>
-  <div class="beam"><canvas id="beam" role="img" aria-label="Radiation pattern of an eight-element antenna array, steered by the pointer"></canvas></div>
-  <div class="two">
-    {% include nav.html %}
-    <section aria-label="Projects">
-      {%- for p in site.projects %}
-      <a data-x href="{{ p.url | relative_url }}">{{ p.title }}</a>
-      {%- endfor %}
-    </section>
-  </div>
+  <nav aria-label="Sections">{% include wifi.html %}</nav>
+  <h1>Nguyen Minh Quan</h1>
+  {% if site.role and site.role != "" %}<p>{{ site.role }}</p>{% endif %}
+  <section class="picks" aria-label="Projects">
+    {%- for p in site.projects %}
+    <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+    {%- endfor %}
+  </section>
 </div>
 {% if posts.size > 0 %}
 <section class="wrap latest">
