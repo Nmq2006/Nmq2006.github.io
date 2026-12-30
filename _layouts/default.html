@@ -9,9 +9,9 @@
 <link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}?v=8" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}?v=8">
 <script>
-/* before the first paint: the visitor's own choices; else dark or light as the device, and danger (red) */
+/* before the first paint. Dark or light: the visitor's last choice, else as the device. Every visit starts in danger (red); safe (green) lasts for this tab only. */
 (function (d) {
-  var saved = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var saved = function (k) { try { return (k === 'tone' ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } };
   window.setTheme = function (pick) {
     var root = d.documentElement.dataset, t = pick && pick.theme || saved('theme'), c = pick && pick.tone || saved('tone'), icon = d.getElementById('icon');
     if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -49,7 +49,7 @@
   <a href="https://github.com/Nmq2006" rel="noopener">github</a>
 </footer>
 {% endif %}
-<script src="{{ '/assets/js/site.js' | relative_url }}?v=4" defer></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v=5" defer></script>
 <script src="{{ '/assets/js/transition.js' | relative_url }}?v=2" defer></script>
 </body>
 </html>

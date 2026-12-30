@@ -10,11 +10,11 @@
       b.addEventListener('click', function () {
         var k = b.dataset.mode, now = { theme: root.dataset.theme, tone: root.dataset.tone };
         now[k] = other[now[k]];
-        try { localStorage.setItem(k, now[k]); } catch (e) {}
+        try { (k === 'tone' ? sessionStorage : localStorage).setItem(k, now[k]); } catch (e) {}
         sync(now);
       });
     });
-    addEventListener('storage', function (e) { if (e.key === 'theme' || e.key === 'tone') sync(); });
+    addEventListener('storage', function (e) { if (e.key === 'theme') sync(); });
     addEventListener('pageshow', function (e) { if (e.persisted) sync(); });
     matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { sync(); });
   }
